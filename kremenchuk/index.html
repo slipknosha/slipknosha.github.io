@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#192b31">
+<meta name="zp-season" content="summer">
+<title>Молодіжний · Кременчук 2К17</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#243e4c;font:14px system-ui,sans-serif;color:white;overflow:hidden;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,nav,footer,aside,.credit,#loading{position:fixed;z-index:1}
+header{left:3vw;top:4vh;text-shadow:0 1px 7px #152936aa;pointer-events:none}
+h1{font-size:clamp(26px,3.5vw,54px);line-height:1.1;letter-spacing:-.045em;margin:5px 0 6px}
+.date{font-size:11px;font-weight:750;letter-spacing:.16em;border-left:4px solid #ffca54;padding-left:10px}
+#location{font-weight:550}
+nav,footer,aside{display:flex;align-items:center;gap:6px}
+nav{top:4vh;right:3vw}
+button,footer,#loading{border-radius:9px;color:white;background:#13252ee0;border:1px solid #ffffff40;padding:10px 15px}
+button{font:600 13px system-ui;cursor:pointer;touch-action:none}
+button:hover,button:active,#switch{background:#ffce63;color:#192731}
+footer{left:3vw;bottom:5vh;gap:14px}
+#speed{font-size:12px;font-variant-numeric:tabular-nums;min-width:82px}
+b{font-size:24px;margin-right:3px}
+.help{font-size:12px;color:#f4f6f9}
+.credit{font-size:10px;bottom:0;right:0;text-decoration:none;background:#11232dbb;color:#fff;padding:2px 6px}
+#loading{left:50%;top:48%;transform:translate(-50%,-50%);text-align:center}
+aside{display:none}
+@media(pointer:coarse),(max-width:850px){
+ .help{display:none}
+ aside{display:flex;bottom:23px;width:96%;left:2%}
+ aside button{height:56px;width:60px;font-size:21px}
+ aside button:nth-child(3){margin-left:auto}
+ footer{left:50%;transform:translateX(-50%);bottom:88px;white-space:nowrap;padding:5px 9px}
+ nav button{font-size:12px;padding:8px}
+}
+@media(max-width:580px){nav{top:110px;left:3vw}.date{font-size:10px}}
+.photo header,.photo footer,.photo aside,.photo nav,[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Площа перед палацом культури Нафтохімік"></canvas>
+<header><div class="date">КРЕМЕНЧУК &nbsp; / &nbsp; 23 СЕРПНЯ 2017</div>
+<h1>Молодіжний</h1><span id="location">ПК «Нафтохімік»</span></header>
+<nav aria-label="Ракурси">
+<button id="home" title="Повернутися на старт (R)">↺ &nbsp;Старт</button>
+<button id="walk" title="Огляд площі (1)">Площа</button>
+<button id="jets" title="До фонтана (2)">Фонтан</button>
+</nav>
+<div id="loading" role="status">Завантаження Таврії…</div>
+<footer><div id="speed"><b>0</b> км/год</div><button id="switch">F · Вийти</button>
+<div class="help">WASD · рух &nbsp; / &nbsp; Пробіл · гальмо &nbsp; / &nbsp; Миша · огляд &nbsp; / &nbsp; M · звук</div></footer>
+<aside aria-label="Керування рухом"><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button>
+<button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
+<a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
+<script src="./game-ZSIUF764.js"></script>
+</body></html>
