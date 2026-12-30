@@ -11,6 +11,7 @@
 body{margin:0;background:#243e4c;font:14px system-ui,sans-serif;color:white;overflow:hidden;user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
+#full{font-size:16px;line-height:1;padding:9px 12px}
 header,nav,footer,aside,.credit,#loading{position:fixed;z-index:1}
 header{left:3vw;top:4vh;text-shadow:0 1px 7px #152936aa;pointer-events:none}
 h1{font-size:clamp(26px,3.5vw,54px);line-height:1.1;letter-spacing:-.045em;margin:5px 0 6px}
@@ -28,6 +29,20 @@ b{font-size:24px;margin-right:3px}
 .credit{font-size:10px;bottom:0;right:0;text-decoration:none;background:#11232dbb;color:#fff;padding:2px 6px}
 .credit.photo{bottom:18px}
 #loading{left:50%;top:48%;transform:translate(-50%,-50%);text-align:center}
+#net,#log,#chat,#ui{position:fixed;z-index:1}
+#net{left:3vw;top:calc(4vh + 112px);display:flex;gap:6px}
+#net button{padding:6px 11px;font-size:12px}#net b{font-size:12px;margin:0}#net button:hover b{color:#192731}
+#net i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e2b04a;margin-right:7px}
+#net [data-tone=on] i{background:#5fd38a}#net [data-tone=off] i{background:#9aa5aa}
+#log{left:3vw;top:calc(4vh + 152px);width:min(330px,72vw);max-height:26vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;line-height:1.35;pointer-events:none}
+#log div{margin-top:4px;padding:4px 9px;border-radius:9px;background:#13252ecc;width:fit-content;max-width:100%;overflow-wrap:anywhere;transition:opacity 1.5s;user-select:text}
+#log .old{opacity:0}#log button{all:unset;font-weight:700;color:#ffce63;cursor:pointer;pointer-events:auto}
+#chat{left:50%;bottom:calc(5vh + 74px);transform:translateX(-50%);display:flex;gap:8px;align-items:center;width:min(620px,94vw);padding:9px 11px;border-radius:12px;background:#13252ef2;border:1px solid #ffffff40}
+#chat label{display:flex;gap:6px;align-items:center;font-size:12px}#chat input{font:15px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:9px 10px;min-width:0;user-select:text}
+#nick{width:112px}#say{flex:1}
+#ui{inset:0;pointer-events:none;overflow:hidden}
+.cityTag{position:absolute;transform:translate(-50%,-100%);font-weight:650;font-size:13px;text-shadow:0 1px 3px #000,0 0 5px #000;color:#fff;white-space:nowrap}
+.cityTag span:not(:empty){position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:min(245px,60vw);white-space:normal;overflow-wrap:anywhere;color:#13211f;background:#fffffff5;border-radius:12px;padding:6px 10px;text-shadow:none;box-shadow:0 2px 8px #0003}
 aside{display:none}
 @media(pointer:coarse),(max-width:850px){
  .help{display:none}
@@ -37,10 +52,11 @@ aside{display:none}
  footer{left:50%;transform:translateX(-50%);bottom:108px;white-space:nowrap;padding:5px 9px}
  nav button{font-size:12px;padding:8px}
 }
-@media(max-width:580px){nav{top:calc(4vh + 92px);left:3vw;right:auto}.date{font-size:10px}h1{margin:4px 0 5px}}
-.photo header,.photo footer,.photo aside,.photo nav,[hidden]{display:none}
+@media(max-width:580px){#net{top:calc(4vh + 134px)}#log{top:calc(4vh + 172px)}#chat{flex-wrap:wrap;bottom:176px}#say{flex-basis:60%}nav{top:calc(4vh + 92px);left:3vw;right:auto}.date{font-size:10px}h1{margin:4px 0 5px}}
+@media(max-height:430px) and (min-width:560px){.date{display:none}h1{font-size:22px;margin:0 0 2px}#location{font-size:12px}#net{top:calc(4vh + 52px)}#log{top:calc(4vh + 88px);max-height:32vh;width:min(330px,44vw)}footer{bottom:46px}#chat{bottom:104px}}
+.photo header,.photo footer,.photo aside,.photo nav,.photo #net,.photo #log,.photo #ui,[hidden]{display:none!important}
 </style>
-<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-4MWKCZ4F.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
+<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-3VNODCB6.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
 </head>
 <body>
 <canvas id="view" aria-label="Молодіжний і 297-й квартал, Кременчук"></canvas>
@@ -51,13 +67,19 @@ aside{display:none}
 <button id="walk" title="Огляд площі (1)">Площа</button>
 <button id="jets" title="До фонтана (2)">Фонтан</button>
 <button id="avenue" title="За кермом на перехресті біля НПЗ (3)">Проспект</button>
+<button id="full" title="На повний екран (P)" aria-label="На повний екран">⛶</button>
 </nav>
+<section id="net" aria-label="Мультиплеєр"><button id="link" type="button" data-tone="wait"><i></i><b>З’єднання…</b></button><button id="talk" type="button" hidden title="Чат з усіма (T)">Чат</button></section>
+<div id="log" role="log" aria-label="Повідомлення"></div>
+<form id="chat" hidden autocomplete="off"><label>Ім’я <input id="nick" maxlength="18" enterkeyhint="next"></label>
+<input id="say" maxlength="140" placeholder="Повідомлення всім" aria-label="Повідомлення всім" enterkeyhint="send"><button>Надіслати</button></form>
+<div id="ui"></div>
 <div id="loading" role="status">Завантаження Таврії…</div>
 <footer><div id="speed"><b>0</b> км/год</div><button id="switch">F · Вийти</button>
-<div class="help">WASD · рух &nbsp; / &nbsp; Пробіл · гальмо &nbsp; / &nbsp; Миша · огляд &nbsp; / &nbsp; M · звук</div></footer>
+<div class="help">WASD · рух &nbsp; / &nbsp; Пробіл · гальмо &nbsp; / &nbsp; Клік · камера мишкою &nbsp; / &nbsp; P · повний екран &nbsp; / &nbsp; T · чат &nbsp; / &nbsp; M · звук</div></footer>
 <aside aria-label="Керування рухом"><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button>
 <button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
 <a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
 <a class="credit photo" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Дворец_культуры_«Нефтехимик».jpg">Фото рельєфу: TheVovaNik, CC BY-SA 4.0</a>
-<script src="./game-4MWKCZ4F.js"></script>
+<script src="./game-3VNODCB6.js"></script>
 </body></html>
