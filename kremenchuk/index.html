@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#192b31">
+<link rel="icon" href="data:,">
 <meta name="zp-season" content="summer">
 <title>Молодіжний · Кременчук 2К17</title>
 <style>*{box-sizing:border-box}
@@ -30,15 +31,16 @@ b{font-size:24px;margin-right:3px}
 aside{display:none}
 @media(pointer:coarse),(max-width:850px){
  .help{display:none}
- aside{display:flex;bottom:23px;width:96%;left:2%}
+ aside{display:flex;bottom:42px;width:96%;left:2%}
  aside button{height:56px;width:60px;font-size:21px}
  aside button:nth-child(3){margin-left:auto}
- footer{left:50%;transform:translateX(-50%);bottom:88px;white-space:nowrap;padding:5px 9px}
+ footer{left:50%;transform:translateX(-50%);bottom:108px;white-space:nowrap;padding:5px 9px}
  nav button{font-size:12px;padding:8px}
 }
-@media(max-width:580px){nav{top:110px;left:3vw}.date{font-size:10px}}
+@media(max-width:580px){nav{top:calc(4vh + 92px);left:3vw;right:auto}.date{font-size:10px}h1{margin:4px 0 5px}}
 .photo header,.photo footer,.photo aside,.photo nav,[hidden]{display:none}
 </style>
+<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-BJBXVVLS.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
 </head>
 <body>
 <canvas id="view" aria-label="Молодіжний і 297-й квартал, Кременчук"></canvas>
@@ -57,5 +59,5 @@ aside{display:none}
 <button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
 <a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
 <a class="credit photo" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Дворец_культуры_«Нефтехимик».jpg">Фото рельєфу: TheVovaNik, CC BY-SA 4.0</a>
-<script src="./game-4UPYIWUM.js"></script>
+<script src="./game-BJBXVVLS.js"></script>
 </body></html>
