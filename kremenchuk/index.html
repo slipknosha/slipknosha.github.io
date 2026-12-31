@@ -80,8 +80,11 @@ aside{display:none}
 /* Two rows of buttons on a phone: the network mark goes under them. */
 @media(max-width:720px) and (min-height:431px){#net{top:calc(4vh + 162px)}#log{top:calc(4vh + 198px)}}
 @media(hover:none){button:hover:not(:active):not(.pick):not(#switch):not(#build):not(#back):not(.tone){background:#13252ee0;color:#fff}}
+#lock{position:fixed;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,92vw);box-sizing:border-box;padding:16px;border-radius:12px;background:#13252ef7;border:1px solid #ffffff40;color:#eef3f4;font:14px/1.4 system-ui;display:flex;flex-direction:column;gap:10px}
+#lock p{margin:0}#lock div{display:flex;flex-wrap:wrap;gap:8px}#lock a{color:#ffce63}#lock input,#lock textarea{box-sizing:border-box;width:100%;font:16px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:10px;user-select:text;resize:none;word-break:break-all}
+h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 </style>
-<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-T4ZIOT7F.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
+<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-ZKTUUIUQ.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
 </head>
 <body>
 <canvas id="view" aria-label="Молодіжний і 297-й квартал, Кременчук"></canvas>
@@ -95,7 +98,7 @@ aside{display:none}
 <button id="yard" title="297-й квартал, двір будинків 2, 4 і 5 (клавіша 4 двічі)">Двір</button>
 <button id="heroes" title="Зупинка Героїв України (клавіша 5 двічі)">Героїв</button>
 <button id="look" title="Якість графіки (G). Якщо гра гальмує, натисни">Графіка</button>
-<button id="build" title="Редактор: постав дерево, лавку, магазин чи будинок (O)">Редактор</button>
+<button id="build" hidden title="Редактор: постав дерево, лавку, магазин чи будинок (O)">Редактор</button>
 <button id="full" title="На повний екран (P)" aria-label="На повний екран">⛶</button>
 </nav>
 <section id="net" aria-label="Мультиплеєр"><button id="link" type="button" data-tone="wait"><i></i><b>З’єднання…</b></button><button id="talk" type="button" hidden title="Чат з усіма (T)">Чат</button></section>
@@ -113,5 +116,5 @@ aside{display:none}
 <button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
 <a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
 <a class="credit photo" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Дворец_культуры_«Нефтехимик».jpg">Фото рельєфу: TheVovaNik, CC BY-SA 4.0</a>
-<script src="./game-T4ZIOT7F.js"></script>
+<script src="./game-ZKTUUIUQ.js"></script>
 </body></html>
