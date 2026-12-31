@@ -66,8 +66,22 @@ aside{display:none}
 @media(max-width:850px){.resting footer{bottom:33px}.resting footer button{font-size:11px;padding:7px 6px}}
 @media(max-width:1030px){nav:has(#heroes){gap:3px}nav:has(#heroes) button{padding:8px 5px;font-size:11px}}
 @media(max-width:720px){nav:has(#heroes){top:calc(4vh + 92px);left:3vw;right:3vw;flex-wrap:wrap}nav:has(#heroes) button{padding:7px 4px;font-size:clamp(9px,2.6vw,11px)}}
+#edit{position:fixed;z-index:2;right:3vw;top:calc(4vh + 56px);width:min(340px,92vw);max-height:66vh;overflow:auto;padding:10px;border-radius:12px;background:#13252ef2;border:1px solid #ffffff40;display:flex;flex-direction:column;gap:8px}
+#edit div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}#edit button{padding:7px 9px;font-size:12px}#edit .pick{background:#ffce63;color:#192731}
+#edit .tone{width:36px;height:28px;padding:0;border-width:2px}#edit .tone.pick{border-color:#ffce63}#edit span{font-size:12px;min-width:92px;text-align:center}#edit p{margin:0;font-size:12px;color:#d6e0e4}
+#edit input{font:15px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:8px 10px;width:100%;user-select:text}
+.editing footer,.editing nav button:not(#build){display:none}.editing canvas{cursor:crosshair}.editing #build{background:#ffce63;color:#192731}
+@media(pointer:coarse),(max-width:850px){#edit{left:2%;right:2%;width:auto;top:auto;bottom:104px;max-height:32vh;padding:7px;gap:5px}#edit div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#edit button{flex:none}}
+@media(max-height:560px) and (min-width:560px){#edit{left:auto;right:2%;width:min(300px,42vw);bottom:auto;top:calc(4vh + 42px);max-height:calc(96vh - 150px)}}
+.photo #edit{display:none!important}
+#back{position:fixed;z-index:2;left:50%;transform:translateX(-50%);top:calc(4vh + 64px);background:#ffce63;color:#192731;padding:11px 18px}
+@media(max-width:850px){#back{top:auto;bottom:178px}}@media(max-height:430px){#back{top:calc(4vh + 46px);bottom:auto}}
+.editing #back{display:none}
+/* Two rows of buttons on a phone: the network mark goes under them. */
+@media(max-width:720px) and (min-height:431px){#net{top:calc(4vh + 162px)}#log{top:calc(4vh + 198px)}}
+@media(hover:none){button:hover:not(:active):not(.pick):not(#switch):not(#build):not(#back):not(.tone){background:#13252ee0;color:#fff}}
 </style>
-<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-VS5E42DA.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
+<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-T4ZIOT7F.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
 </head>
 <body>
 <canvas id="view" aria-label="Молодіжний і 297-й квартал, Кременчук"></canvas>
@@ -75,18 +89,20 @@ aside{display:none}
 <h1>Молодіжний</h1><span id="location">297-й квартал</span></header>
 <nav aria-label="Ракурси">
 <button id="home" title="До першого під’їзду будинку 9 у 297-му кварталі (R)">↺ &nbsp;Старт</button>
-<button id="walk" title="Огляд площі (1)">Площа</button>
-<button id="jets" title="До фонтана (2)">Фонтан</button>
-<button id="avenue" title="За кермом на перехресті біля НПЗ (3)">Проспект</button>
-<button id="yard" title="297-й квартал, двір будинків 2, 4 і 5 (4)">Двір</button>
-<button id="heroes" title="Зупинка Героїв України (5)">Героїв</button>
+<button id="walk" title="Огляд площі (клавіша 1 двічі)">Площа</button>
+<button id="jets" title="До фонтана (клавіша 2 двічі)">Фонтан</button>
+<button id="avenue" title="За кермом на перехресті біля НПЗ (клавіша 3 двічі)">Проспект</button>
+<button id="yard" title="297-й квартал, двір будинків 2, 4 і 5 (клавіша 4 двічі)">Двір</button>
+<button id="heroes" title="Зупинка Героїв України (клавіша 5 двічі)">Героїв</button>
 <button id="look" title="Якість графіки (G). Якщо гра гальмує, натисни">Графіка</button>
+<button id="build" title="Редактор: постав дерево, лавку, магазин чи будинок (O)">Редактор</button>
 <button id="full" title="На повний екран (P)" aria-label="На повний екран">⛶</button>
 </nav>
 <section id="net" aria-label="Мультиплеєр"><button id="link" type="button" data-tone="wait"><i></i><b>З’єднання…</b></button><button id="talk" type="button" hidden title="Чат з усіма (T)">Чат</button></section>
 <div id="log" role="log" aria-label="Повідомлення"></div>
 <form id="chat" hidden autocomplete="off"><label>Ім’я <input id="nick" maxlength="18" enterkeyhint="next"></label>
 <input id="say" maxlength="140" placeholder="Повідомлення всім" aria-label="Повідомлення всім" enterkeyhint="send"><button>Надіслати</button></form>
+<button id="back" type="button" hidden title="Повернутися туди, де ти був (Z)">↩ Повернутися · Z</button>
 <div id="ui"></div>
 <div id="loading" role="status">Завантаження Таврії…</div>
 <footer><div id="speed"><b>0</b> км/год</div><button id="switch">F · Вийти</button>
@@ -97,5 +113,5 @@ aside{display:none}
 <button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
 <a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
 <a class="credit photo" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Дворец_культуры_«Нефтехимик».jpg">Фото рельєфу: TheVovaNik, CC BY-SA 4.0</a>
-<script src="./game-VS5E42DA.js"></script>
+<script src="./game-T4ZIOT7F.js"></script>
 </body></html>
