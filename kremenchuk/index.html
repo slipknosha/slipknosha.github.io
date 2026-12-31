@@ -55,8 +55,17 @@ aside{display:none}
 @media(max-width:580px){#net{top:calc(4vh + 134px)}#log{top:calc(4vh + 172px)}#chat{flex-wrap:wrap;bottom:176px}#say{flex-basis:60%}nav{top:calc(4vh + 92px);left:3vw;right:auto}.date{font-size:10px}h1{margin:4px 0 5px}}
 @media(max-height:430px) and (min-width:560px){.date{display:none}h1{font-size:22px;margin:0 0 2px}#location{font-size:12px}#net{top:calc(4vh + 52px)}#log{top:calc(4vh + 88px);max-height:32vh;width:min(330px,44vw)}footer{bottom:46px}#chat{bottom:104px}}
 .photo header,.photo footer,.photo aside,.photo nav,.photo #net,.photo #log,.photo #ui,[hidden]{display:none!important}
+.yard .help,.resting aside{display:none}
+#sit{background:#ffce63;color:#192731}
+.yard footer{gap:5px;max-width:94vw;flex-wrap:wrap;justify-content:center}
+.resting footer{bottom:5vh}
+@media(max-width:850px){.yard footer{width:max-content;padding:5px}.yard footer button{font-size:12px;padding:9px}.resting footer{bottom:42px}}
+@media(max-width:650px){nav{left:3vw;right:auto;top:calc(4vh + 92px);gap:3px}nav button,#full{padding:8px 6px;font-size:11px}#net{top:calc(4vh + 134px)}#log{top:calc(4vh + 170px)}}
+@media(max-height:430px){.yard footer{bottom:45px}.yard:not(.resting) footer{max-width:calc(100vw - 270px)}}
+#drink:disabled{opacity:.65;cursor:default}
+@media(max-width:850px){.resting footer{bottom:33px}.resting footer button{font-size:11px;padding:7px 6px}}
 </style>
-<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-DYJRTY6D.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
+<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-ZAFUWKV6.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
 </head>
 <body>
 <canvas id="view" aria-label="Молодіжний і 297-й квартал, Кременчук"></canvas>
@@ -67,6 +76,7 @@ aside{display:none}
 <button id="walk" title="Огляд площі (1)">Площа</button>
 <button id="jets" title="До фонтана (2)">Фонтан</button>
 <button id="avenue" title="За кермом на перехресті біля НПЗ (3)">Проспект</button>
+<button id="yard" title="297-й квартал, двір будинків 2, 4 і 5 (4)">Двір</button>
 <button id="full" title="На повний екран (P)" aria-label="На повний екран">⛶</button>
 </nav>
 <section id="net" aria-label="Мультиплеєр"><button id="link" type="button" data-tone="wait"><i></i><b>З’єднання…</b></button><button id="talk" type="button" hidden title="Чат з усіма (T)">Чат</button></section>
@@ -76,10 +86,12 @@ aside{display:none}
 <div id="ui"></div>
 <div id="loading" role="status">Завантаження Таврії…</div>
 <footer><div id="speed"><b>0</b> км/год</div><button id="switch">F · Вийти</button>
+<button id="sit" hidden></button><button id="drink" hidden></button>
+<button id="smoke" hidden></button><button id="stub" hidden></button>
 <div class="help">WASD · рух &nbsp; / &nbsp; Пробіл · гальмо &nbsp; / &nbsp; Клік · камера мишкою &nbsp; / &nbsp; P · повний екран &nbsp; / &nbsp; T · чат &nbsp; / &nbsp; M · звук</div></footer>
 <aside aria-label="Керування рухом"><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button>
 <button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
 <a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
 <a class="credit photo" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Дворец_культуры_«Нефтехимик».jpg">Фото рельєфу: TheVovaNik, CC BY-SA 4.0</a>
-<script src="./game-DYJRTY6D.js"></script>
+<script src="./game-ZAFUWKV6.js"></script>
 </body></html>
