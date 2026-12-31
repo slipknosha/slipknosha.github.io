@@ -23,6 +23,7 @@ button,footer,#loading{border-radius:9px;color:white;background:#13252ee0;border
 button{font:600 13px system-ui;cursor:pointer;touch-action:none}
 button:hover,button:active,#switch{background:#ffce63;color:#192731}
 footer{left:3vw;bottom:5vh;gap:14px}
+footer button{white-space:nowrap}
 #speed{font-size:12px;font-variant-numeric:tabular-nums;min-width:82px}
 b{font-size:24px;margin-right:3px}
 .help{font-size:12px;color:#f4f6f9}
@@ -84,7 +85,7 @@ aside{display:none}
 #lock p{margin:0}#lock div{display:flex;flex-wrap:wrap;gap:8px}#lock a{color:#ffce63}#lock input,#lock textarea{box-sizing:border-box;width:100%;font:16px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:10px;user-select:text;resize:none;word-break:break-all}
 h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 </style>
-<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-ZKTUUIUQ.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
+<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-PQXC4OUH.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
 </head>
 <body>
 <canvas id="view" aria-label="Молодіжний і 297-й квартал, Кременчук"></canvas>
@@ -108,7 +109,7 @@ h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 <button id="back" type="button" hidden title="Повернутися туди, де ти був (Z)">↩ Повернутися · Z</button>
 <div id="ui"></div>
 <div id="loading" role="status">Завантаження Таврії…</div>
-<footer><div id="speed"><b>0</b> км/год</div><button id="switch">F · Вийти</button>
+<footer><div id="speed"><b>0</b> км/год</div><button id="switch">F · Вийти</button><button id="swap" hidden></button>
 <button id="sit" hidden></button><button id="drink" hidden></button>
 <button id="smoke" hidden></button><button id="stub" hidden></button>
 <div class="help">WASD · рух &nbsp; / &nbsp; Пробіл · гальмо &nbsp; / &nbsp; Клік · камера мишкою &nbsp; / &nbsp; P · повний екран &nbsp; / &nbsp; T · чат &nbsp; / &nbsp; M · звук &nbsp; / &nbsp; G · графіка</div></footer>
@@ -116,5 +117,5 @@ h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 <button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
 <a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
 <a class="credit photo" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Дворец_культуры_«Нефтехимик».jpg">Фото рельєфу: TheVovaNik, CC BY-SA 4.0</a>
-<script src="./game-ZKTUUIUQ.js"></script>
+<script src="./game-PQXC4OUH.js"></script>
 </body></html>
