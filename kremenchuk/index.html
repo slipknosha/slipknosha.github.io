@@ -35,6 +35,8 @@ b{font-size:24px;margin-right:3px}
 #net button{padding:6px 11px;font-size:12px}#net b{font-size:12px;margin:0}#net button:hover b{color:#192731}
 #net i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e2b04a;margin-right:7px}
 #net [data-tone=on] i{background:#5fd38a}#net [data-tone=off] i{background:#9aa5aa}
+#money{padding:6px 11px;border-radius:9px;background:#13252ee0;border:1px solid #ffffff40;font:650 12px system-ui;font-variant-numeric:tabular-nums;color:#ffdf8a;white-space:nowrap}
+#meter{position:fixed;z-index:3;left:3vw;top:calc(4vh + 152px);max-width:min(420px,94vw);max-height:70vh;overflow:hidden;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#0b171df2}#meter:hover{background:#0b171df2;color:#fff}
 #log{left:3vw;top:calc(4vh + 152px);width:min(330px,72vw);max-height:26vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;line-height:1.35;pointer-events:none}
 #log div{margin-top:4px;padding:4px 9px;border-radius:9px;background:#13252ecc;width:fit-content;max-width:100%;overflow-wrap:anywhere;transition:opacity 1.5s;-webkit-user-select:text;user-select:text}
 #log .old{opacity:0}#log button{all:unset;font-weight:700;color:#ffce63;cursor:pointer;pointer-events:auto}
@@ -53,15 +55,15 @@ aside{display:none}
  footer{left:50%;transform:translateX(-50%);bottom:108px;white-space:nowrap;padding:5px 9px}
  nav button{font-size:12px;padding:8px}
 }
-@media(max-width:580px){#net{top:calc(4vh + 134px)}#log{top:calc(4vh + 172px)}#chat{flex-wrap:wrap;bottom:176px}#say{flex-basis:60%}nav{top:calc(4vh + 92px);left:3vw;right:auto}.date{font-size:10px}h1{margin:4px 0 5px}}
-@media(max-height:430px) and (min-width:560px){.date{display:none}h1{font-size:22px;margin:0 0 2px}#location{font-size:12px}#net{top:calc(4vh + 52px)}#log{top:calc(4vh + 88px);max-height:32vh;width:min(330px,44vw)}footer{bottom:46px}#chat{bottom:104px}}
-.photo header,.photo footer,.photo aside,.photo nav,.photo #net,.photo #log,.photo #ui,[hidden]{display:none!important}
+@media(max-width:580px){#net{top:calc(4vh + 134px)}#meter{top:calc(4vh + 176px);font-size:11px}#log{top:calc(4vh + 172px)}#chat{flex-wrap:wrap;bottom:176px}#say{flex-basis:60%}nav{top:calc(4vh + 92px);left:3vw;right:auto}.date{font-size:10px}h1{margin:4px 0 5px}}
+@media(max-height:430px) and (min-width:560px){.date{display:none}h1{font-size:22px;margin:0 0 2px}#location{font-size:12px}#net{top:calc(4vh + 52px)}#meter{top:2vh;left:30vw;max-height:94vh;font-size:11px;padding:8px 11px}#log{top:calc(4vh + 88px);max-height:32vh;width:min(330px,44vw)}footer{bottom:46px}#chat{bottom:104px}}
+.photo header,.photo footer,.photo aside,.photo nav,.photo #net,.photo #meter,.photo #log,.photo #ui,[hidden]{display:none!important}
 .yard .help,.resting aside{display:none}
 #sit{background:#ffce63;color:#192731}
 .yard footer{gap:5px;max-width:94vw;flex-wrap:wrap;justify-content:center}
 .resting footer{bottom:5vh}
 @media(max-width:850px){.yard footer{width:max-content;padding:5px}.yard footer button{font-size:12px;padding:9px}.resting footer{bottom:42px}}
-@media(max-width:650px){nav{left:3vw;right:auto;top:calc(4vh + 92px);gap:3px}nav button,#full{padding:8px 6px;font-size:11px}#net{top:calc(4vh + 134px)}#log{top:calc(4vh + 170px)}}
+@media(max-width:650px){nav{left:3vw;right:auto;top:calc(4vh + 92px);gap:3px}nav button,#full{padding:8px 6px;font-size:11px}#net{top:calc(4vh + 134px)}#meter{top:calc(4vh + 176px)}#log{top:calc(4vh + 170px)}}
 @media(max-height:430px){.yard footer{bottom:45px}.yard:not(.resting) footer{max-width:calc(100vw - 270px)}}
 #drink:disabled{opacity:.65;cursor:default}
 @media(max-width:850px){.resting footer{bottom:33px}.resting footer button{font-size:11px;padding:7px 6px}}
@@ -85,7 +87,7 @@ aside{display:none}
 #lock p{margin:0}#lock div{display:flex;flex-wrap:wrap;gap:8px}#lock a{color:#ffce63}#lock input,#lock textarea{box-sizing:border-box;width:100%;font:16px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:10px;-webkit-user-select:text;user-select:text;resize:none;word-break:break-all}
 h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 </style>
-<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-7CI57PVO.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
+<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-XOU52QMK.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
 </head>
 <body>
 <canvas id="view" aria-label="Молодіжний і 297-й квартал, Кременчук"></canvas>
@@ -102,7 +104,8 @@ h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 <button id="build" hidden title="Редактор: постав дерево, лавку, магазин чи будинок (O)">Редактор</button>
 <button id="full" title="На повний екран (P)" aria-label="На повний екран">⛶</button>
 </nav>
-<section id="net" aria-label="Мультиплеєр"><button id="link" type="button" data-tone="wait"><i></i><b>З’єднання…</b></button><button id="talk" type="button" hidden title="Чат з усіма (T)">Чат</button></section>
+<section id="net" aria-label="Мультиплеєр"><button id="link" type="button" data-tone="wait"><i></i><b>З’єднання…</b></button><button id="talk" type="button" hidden title="Чат з усіма (T)">Чат</button><output id="money" title="Твої гроші. Зберігаються в цьому браузері"></output><button id="gauge" type="button" title="Швидкість гри (I)" aria-label="Швидкість гри">⏱</button></section>
+<button id="meter" type="button" hidden title="Закрити"></button>
 <div id="log" role="log" aria-label="Повідомлення"></div>
 <form id="chat" hidden autocomplete="off"><label>Ім’я <input id="nick" maxlength="18" enterkeyhint="next"></label>
 <input id="say" maxlength="140" placeholder="Повідомлення всім" aria-label="Повідомлення всім" enterkeyhint="send"><button>Надіслати</button></form>
@@ -117,5 +120,5 @@ h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 <button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
 <a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
 <a class="credit photo" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Дворец_культуры_«Нефтехимик».jpg">Фото рельєфу: TheVovaNik, CC BY-SA 4.0</a>
-<script src="./game-7CI57PVO.js"></script>
+<script src="./game-XOU52QMK.js"></script>
 </body></html>
