@@ -8,7 +8,7 @@
 <meta name="zp-season" content="summer">
 <title>Молодіжний · Кременчук 2К17</title>
 <style>*{box-sizing:border-box}
-body{margin:0;background:#243e4c;font:14px system-ui,sans-serif;color:white;overflow:hidden;user-select:none}
+body{margin:0;background:#243e4c;font:14px system-ui,sans-serif;color:white;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;position:fixed;inset:0}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
 #full{font-size:16px;line-height:1;padding:9px 12px}
@@ -36,10 +36,10 @@ b{font-size:24px;margin-right:3px}
 #net i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e2b04a;margin-right:7px}
 #net [data-tone=on] i{background:#5fd38a}#net [data-tone=off] i{background:#9aa5aa}
 #log{left:3vw;top:calc(4vh + 152px);width:min(330px,72vw);max-height:26vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;line-height:1.35;pointer-events:none}
-#log div{margin-top:4px;padding:4px 9px;border-radius:9px;background:#13252ecc;width:fit-content;max-width:100%;overflow-wrap:anywhere;transition:opacity 1.5s;user-select:text}
+#log div{margin-top:4px;padding:4px 9px;border-radius:9px;background:#13252ecc;width:fit-content;max-width:100%;overflow-wrap:anywhere;transition:opacity 1.5s;-webkit-user-select:text;user-select:text}
 #log .old{opacity:0}#log button{all:unset;font-weight:700;color:#ffce63;cursor:pointer;pointer-events:auto}
 #chat{left:50%;bottom:calc(5vh + 74px);transform:translateX(-50%);display:flex;gap:8px;align-items:center;width:min(620px,94vw);padding:9px 11px;border-radius:12px;background:#13252ef2;border:1px solid #ffffff40}
-#chat label{display:flex;gap:6px;align-items:center;font-size:12px}#chat input{font:15px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:9px 10px;min-width:0;user-select:text}
+#chat label{display:flex;gap:6px;align-items:center;font-size:12px}#chat input{font:15px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:9px 10px;min-width:0;-webkit-user-select:text;user-select:text}
 #nick{width:112px}#say{flex:1}
 #ui{inset:0;pointer-events:none;overflow:hidden}
 .cityTag{position:absolute;transform:translate(-50%,-100%);font-weight:650;font-size:13px;text-shadow:0 1px 3px #000,0 0 5px #000;color:#fff;white-space:nowrap}
@@ -70,7 +70,7 @@ aside{display:none}
 #edit{position:fixed;z-index:2;right:3vw;top:calc(4vh + 56px);width:min(340px,92vw);max-height:66vh;overflow:auto;padding:10px;border-radius:12px;background:#13252ef2;border:1px solid #ffffff40;display:flex;flex-direction:column;gap:8px}
 #edit div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}#edit button{padding:7px 9px;font-size:12px}#edit .pick{background:#ffce63;color:#192731}
 #edit .tone{width:36px;height:28px;padding:0;border-width:2px}#edit .tone.pick{border-color:#ffce63}#edit span{font-size:12px;min-width:92px;text-align:center}#edit p{margin:0;font-size:12px;color:#d6e0e4}
-#edit input{font:15px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:8px 10px;width:100%;user-select:text}
+#edit input{font:15px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:8px 10px;width:100%;-webkit-user-select:text;user-select:text}
 .editing footer,.editing nav button:not(#build){display:none}.editing canvas{cursor:crosshair}.editing #build{background:#ffce63;color:#192731}
 @media(pointer:coarse),(max-width:850px){#edit{left:2%;right:2%;width:auto;top:auto;bottom:104px;max-height:32vh;padding:7px;gap:5px}#edit div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#edit button{flex:none}}
 @media(max-height:560px) and (min-width:560px){#edit{left:auto;right:2%;width:min(300px,42vw);bottom:auto;top:calc(4vh + 42px);max-height:calc(96vh - 150px)}}
@@ -82,10 +82,10 @@ aside{display:none}
 @media(max-width:720px) and (min-height:431px){#net{top:calc(4vh + 162px)}#log{top:calc(4vh + 198px)}}
 @media(hover:none){button:hover:not(:active):not(.pick):not(#switch):not(#build):not(#back):not(.tone){background:#13252ee0;color:#fff}}
 #lock{position:fixed;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,92vw);box-sizing:border-box;padding:16px;border-radius:12px;background:#13252ef7;border:1px solid #ffffff40;color:#eef3f4;font:14px/1.4 system-ui;display:flex;flex-direction:column;gap:10px}
-#lock p{margin:0}#lock div{display:flex;flex-wrap:wrap;gap:8px}#lock a{color:#ffce63}#lock input,#lock textarea{box-sizing:border-box;width:100%;font:16px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:10px;user-select:text;resize:none;word-break:break-all}
+#lock p{margin:0}#lock div{display:flex;flex-wrap:wrap;gap:8px}#lock a{color:#ffce63}#lock input,#lock textarea{box-sizing:border-box;width:100%;font:16px system-ui;color:#fff;background:#0b171d;border:1px solid #ffffff38;border-radius:8px;padding:10px;-webkit-user-select:text;user-select:text;resize:none;word-break:break-all}
 h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 </style>
-<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-ZTCX6J6R.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
+<script>fetch('./version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{if(v&&v!=='game-7CI57PVO.js'&&!location.search.includes(v))location.replace('./?v='+v)}).catch(()=>{})</script>
 </head>
 <body>
 <canvas id="view" aria-label="Молодіжний і 297-й квартал, Кременчук"></canvas>
@@ -117,5 +117,5 @@ h1{pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
 <button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></aside>
 <a class="credit" target="_blank" rel="noopener noreferrer" href="./credits.html">© OpenStreetMap contributors · автори</a>
 <a class="credit photo" target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Дворец_культуры_«Нефтехимик».jpg">Фото рельєфу: TheVovaNik, CC BY-SA 4.0</a>
-<script src="./game-ZTCX6J6R.js"></script>
+<script src="./game-7CI57PVO.js"></script>
 </body></html>
